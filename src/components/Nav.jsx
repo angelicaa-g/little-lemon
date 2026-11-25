@@ -1,15 +1,14 @@
-import { Link } from "react-router-dom";
-
+import { NavLink } from "react-router-dom";
 function Nav() {
   return (
-    <nav>
-      <Link to="/">Home</Link>
-      <Link to="/about">About</Link>
-      <Link to="/menu">Menu</Link>
-      <Link to="/reservations">Reservations</Link>
-      <Link to="/order">Order Online</Link>
-      <Link to="/login">Login</Link>
-    </nav>
+<nav>
+  <NavLink to="/">Home</NavLink>
+  <NavLink to="/about">About</NavLink>
+  <NavLink to="/menu">Menu</NavLink>
+  <NavLink to="/reservations">Reservations</NavLink>
+  <NavLink to="/order">Order Online</NavLink>
+  <NavLink to="/login">Login</NavLink>
+</nav>
   );
 }
 

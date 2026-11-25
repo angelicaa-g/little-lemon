@@ -27,7 +27,7 @@ function BookingPage() {
 
   return (
     <>
-      <h1>Reserve a Table</h1>
+      <h1 className="booking-title">Reserve a Table</h1>
       <BookingForm availableTimes={availableTimes} dispatch={dispatch} submitForm={submitForm}
       />
     </>

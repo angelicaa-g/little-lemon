@@ -22,10 +22,7 @@ function BookingForm({ availableTimes, dispatch , submitForm }) {
 }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      style={{ display: "grid", maxWidth: "200px", gap: "20px" }}
-    >
+    <form className="form" onSubmit={handleSubmit}>
       <label htmlFor="res-date">Choose date</label>
       <input
         type="date"
@@ -78,7 +75,7 @@ function BookingForm({ availableTimes, dispatch , submitForm }) {
         <option value="Other">Other</option>
       </select>
 
-      <input type="submit" value="Make Your Reservation" />
+      <input className="reserveBtn" type="submit" value="Make Your Reservation" />
     </form>
   );
 }
