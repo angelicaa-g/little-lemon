@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function BookingForm({ availableTimes }) {
+function BookingForm({ availableTimes, dispatch }) {
   const [date, setDate] = useState(""); //sets date
   const [time, setTime] = useState(""); //sets time
   const [guests, setGuests] = useState(1); //initally 1 guest
@@ -23,7 +23,10 @@ function BookingForm({ availableTimes }) {
         type="date"
         id="res-date"
         value={date}
-        onChange={(e) => setDate(e.target.value)}
+        onChange={(e) => {
+  setDate(e.target.value);
+  dispatch(e.target.value);
+}}
         required
       />
 

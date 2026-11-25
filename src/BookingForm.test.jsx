@@ -13,11 +13,12 @@ test("Displays the Choose date label", () => {
   expect(label).toBeInTheDocument();
 });
 
-test("initializeTimes returns the correct times", () => {
-  expect(initializeTimes()).toEqual([
-    "17:00", "18:00", "19:00",
-    "20:00", "21:00", "22:00"
-  ]);
+test("initializeTimes returns API times", () => {
+  const mockTimes = ["17:00", "18:00"];
+
+  window.fetchAPI = () => mockTimes;
+
+  expect(initializeTimes()).toEqual(mockTimes);
 });
 
 test("updateTimes returns the same times", () => {
