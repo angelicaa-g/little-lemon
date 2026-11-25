@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function BookingForm({ availableTimes, dispatch }) {
+function BookingForm({ availableTimes, dispatch , submitForm }) {
   const [date, setDate] = useState(""); //sets date
   const [time, setTime] = useState(""); //sets time
   const [guests, setGuests] = useState(1); //initally 1 guest
@@ -9,9 +9,17 @@ function BookingForm({ availableTimes, dispatch }) {
 
 
   function handleSubmit(e) {
-    e.preventDefault();
-    alert(`Reservation: ${date}, ${time}, ${guests} guests, ${occasion}`);
-  }
+  e.preventDefault();
+
+  const formData = {
+    date,
+    time,
+    guests,
+    occasion
+  };
+
+  submitForm(formData);
+}
 
   return (
     <form

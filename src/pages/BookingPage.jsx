@@ -1,25 +1,35 @@
 import { useReducer } from "react";
+import { useNavigate } from "react-router-dom";
 import BookingForm from "../components/BookingForm";
 
 export function initializeTimes() {
-    return fetchAPI(new Date())
+  return fetchAPI(new Date());
 }
 
 export function updateTimes(state, date) {
-   return fetchAPI(new Date(date));
+  return fetchAPI(new Date(date));
 }
 
 function BookingPage() {
+  const navigate = useNavigate();
+
+  function submitForm(formData) {
+    if (submitAPI(formData)) {
+      navigate("/confirmed");
+    }
+  }
+
   const [availableTimes, dispatch] = useReducer(
     updateTimes,
     undefined,
-    initializeTimes
+    initializeTimes,
   );
 
   return (
     <>
       <h1>Reserve a Table</h1>
-      <BookingForm availableTimes={availableTimes} dispatch={dispatch} />
+      <BookingForm availableTimes={availableTimes} dispatch={dispatch} submitForm={submitForm}
+      />
     </>
   );
 }
