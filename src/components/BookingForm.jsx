@@ -1,19 +1,12 @@
 import { useState } from "react";
 
-function BookingForm() {
+function BookingForm({ availableTimes }) {
   const [date, setDate] = useState(""); //sets date
   const [time, setTime] = useState(""); //sets time
   const [guests, setGuests] = useState(1); //initally 1 guest
   const [occasion, setOccasion] = useState("Birthday"); //default occasion
 
-  const [availableTimes] = useState([
-    "17:00",
-    "18:00",
-    "19:00",
-    "20:00",
-    "21:00",
-    "22:00",
-  ]);
+
 
   function handleSubmit(e) {
     e.preventDefault();
