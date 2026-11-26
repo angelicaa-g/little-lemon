@@ -6,7 +6,8 @@ function BookingForm({ availableTimes, dispatch , submitForm }) {
   const [guests, setGuests] = useState(1); //initally 1 guest
   const [occasion, setOccasion] = useState("Birthday"); //default occasion
 
-
+  const today = new Date().toLocaleDateString("en-CA");
+  const isValid = date && time && guests >= 1 && guests <= 10;
 
   function handleSubmit(e) {
   e.preventDefault();
@@ -28,6 +29,7 @@ function BookingForm({ availableTimes, dispatch , submitForm }) {
         type="date"
         id="res-date"
         value={date}
+        min={today}
         onChange={(e) => {
   setDate(e.target.value);
   dispatch(e.target.value);
@@ -75,7 +77,7 @@ function BookingForm({ availableTimes, dispatch , submitForm }) {
         <option value="Other">Other</option>
       </select>
 
-      <input className="reserveBtn" type="submit" value="Make Your Reservation" />
+      <input className="reserveBtn" type="submit" value="Make Your Reservation" disabled={!isValid}/>
     </form>
   );
 }
