@@ -89,3 +89,12 @@ p {
   color: #315a42;
   font-family: "DM Sans", sans-serif;
 }
+
+.about-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #315a42;
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+}
