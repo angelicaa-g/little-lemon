@@ -90,11 +90,38 @@ p {
   font-family: "DM Sans", sans-serif;
 }
 
-.about-btn {
-  display: inline-block;
-  padding: 12px 24px;
-  background-color: #315a42;
-  color: white;
-  text-decoration: none;
-  border-radius: 10px;
+.about-section,
+.about-food,
+.about-visit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+
+  font-family: "DM Sans", sans-serif;
+
+
+
+}
+.about-section p {
+  max-width: 800px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+.about-btn{
+font-family: "DM Sans", sans-serif;
+text-decoration: none;
+color: white;
+background-color: #315a42;
+border-radius: 10px;
+border: none;
+padding: 12px;
+margin-top: 15px;
+transition: all 0.3s ease;
+
+}
+
+.about-btn:hover {
+  transform: translateY(-4px);
 }
