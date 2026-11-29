@@ -5,14 +5,10 @@ import tiramisu from "../assets/tiramisu.jpg";
 function Home() {
   return (
     <div>
-      <h1>A Taste of the Mediterranean</h1>
-      <p>
+      <h1 className="homeTitle">A Taste of the Mediterranean</h1>
+      <p className="homeP">
         Fresh ingredients. Timeless recipes. Authentic Mediterranean flavors.
       </p>
-
-      <Link to="/reservations" className="about-btn">
-        Reserve a Table
-      </Link>
 
       <section className="home-favorites">
         <h2>Our Favorites</h2>
@@ -37,7 +33,11 @@ function Home() {
           </div>
         </div>
 
-        <Link to="/menu" className="about-btn">
+        <Link
+          to="/menu"
+          className="about-btn about-btnHome"
+          onClick={() => window.scrollTo(0, 0)}
+        >
           Explore Menu →
         </Link>
       </section>

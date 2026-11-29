@@ -23,6 +23,7 @@ function BookingForm({ availableTimes, dispatch , submitForm }) {
 }
 
   return (
+
     <form className="form" onSubmit={handleSubmit}>
       <label htmlFor="res-date">Choose date</label>
       <input

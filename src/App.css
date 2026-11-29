@@ -18,14 +18,19 @@ input,
 select {
   font: inherit;
 }
-
+.reservation-description {
+  text-align: center;
+  color: #495e57;
+  font-size: 16px;
+}
 
 
 nav {
   display: flex;
   justify-content: center;
-  gap: 24px;
-  padding: 20px;
+  align-items: center;
+  gap: 35px;
+  padding: 25px;
   background-color: #f3e4c0;
 }
 
@@ -33,11 +38,12 @@ nav a {
   text-decoration: none;
   color: #333;
   font-weight: 500;
+  font-size: 18px;
 }
 
 nav a.active {
   color: #495e57;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 nav a:hover {
@@ -45,8 +51,43 @@ nav a:hover {
 }
 
 
+.favorites-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 30px auto;
+}
+.favorites-grid img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.homeTitle {
+  font-size: 42px;
+  text-align: center;
+  margin-top: 50px;
+  margin-bottom: 12px;
+  color: #495e57;
+}
+
+.about-btnHome {
+  display: block;
+  width: fit-content;
+  margin: 30px auto;
+}
+
+.homeP {
+  text-align: center;
+  font-size: 18px;
+  color: #495e57;
+  margin-bottom: 50px;
+}
 
 h1 {
+  margin-top: 50px;
   color: #495e57;
   line-height: 1.3;
   margin-bottom: 16px;
@@ -65,23 +106,16 @@ p {
 
 
 .form {
-  background-color: #a3b18a;
-  border-radius: 25px;
-  width: 400px;
+  background-color: transparent;
+  max-width: 520px;
   padding: 30px;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
   margin: 30px auto;
   display: grid;
   gap: 15px;
-  color: white;
-  border: none;
+  color: #315a42;
 }
 
-.form:hover {
-  transform: translateY(-4px);
-}
+
 
 .reserveBtn {
   border-radius: 10px;
