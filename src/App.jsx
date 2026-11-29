@@ -6,6 +6,7 @@ import "./App.css";
 import Footer from "./components/Footer";
 import About from "./pages/About";
 import Menu from "./pages/Menu";
+import Home from "./pages/Home";
 function App() {
   return (
     <>
@@ -13,12 +14,11 @@ function App() {
 
       <main>
          <Routes>
-        <Route path="/" element={<h1>Welcome to Little Lemon!</h1>} />
+        <Route path="/" element={<Home/>} />
         <Route path="/about" element={<About/>} />
         <Route path="/menu" element={<Menu />} />
         <Route path="/reservations" element={<BookingPage />} />
         <Route path="/order" element={<h1>Order Online</h1>} />
-        <Route path="/login" element={<h1>Login</h1>} />
         <Route path="/confirmed" element={<ConfirmedBooking />} />
       </Routes>
    
