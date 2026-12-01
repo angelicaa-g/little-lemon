@@ -6,6 +6,20 @@ body {
   background-color: #faf7ef;
   color: #333;
 }
+.select-category{
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+.select-category button {
+
+  border: 1px solid  #1e3528;
+  border-radius: 15px;
+  font-family: "DM Sans", sans-serif;
+  padding: 10px 20px;
+  color: #315a42;
+
+}
 
 #root {
   display: flex;
@@ -18,7 +32,6 @@ input,
 select {
   font: inherit;
 }
-
 
 nav {
   display: flex;
@@ -86,7 +99,10 @@ nav .wordmark {
   margin: 30px auto;
 }
 
-.homeP, .menu-description, .order-description,  .reservation-description {
+.homeP,
+.menu-description,
+.order-description,
+.reservation-description {
   text-align: center;
   font-size: 18px;
   color: #495e57;
@@ -110,8 +126,6 @@ p {
   line-height: 1.6;
 }
 
-
-
 .form {
   background-color: transparent;
   max-width: 520px;
@@ -121,8 +135,6 @@ p {
   gap: 15px;
   color: #315a42;
 }
-
-
 
 .reserveBtn {
   border-radius: 10px;
@@ -144,8 +156,6 @@ p {
   padding: 10px;
   border: 1px solid #ddd;
 }
-
-
 
 .about-section,
 .about-food,
@@ -177,8 +187,6 @@ p {
   background-color: #95a19a;
 }
 
-
-
 .menu-appetizers,
 .menu-salads,
 .menu-main-courses,
@@ -200,15 +208,11 @@ p {
   grid-column: 1 / -1;
 }
 
-
-
 .footer {
   color: #315a42;
   margin-top: auto;
   text-align: center;
 }
-
-
 
 @media (max-width: 600px) {
   nav {
