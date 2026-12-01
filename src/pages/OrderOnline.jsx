@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { menuItems } from "./Menu";
 function OrderOnline() {
-  const [category, setCategory] = useState("All");
-
+  const [category, setCategory] = useState("All")
+  let filteredItems = menuItems.filter((item) => item.category === category)
+  if (category === "All") {
+    filteredItems = filteredItems = menuItems;;
+  }
   return (
     <>
       <h1>Order Online</h1>
@@ -17,8 +20,16 @@ function OrderOnline() {
         <button  onClick={() => setCategory("Main Courses")}>Main Courses</button>
         <button  onClick={() => setCategory("Desserts")}>Desserts</button>
         <button  onClick={() => setCategory("Drinks")}>Drinks</button>
+
+       
       </div>
-       <p>{category}</p>
+       {filteredItems.map((item) => (
+         <div className="order-items" key={item.id}>
+              <h3>{item.name}</h3>
+              <p>${item.price}</p>
+            </div>
+         ))}
+       
     </>
   );
 }
