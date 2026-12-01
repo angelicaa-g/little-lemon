@@ -49,7 +49,14 @@ nav a.active {
 nav a:hover {
   color: #7c6f2f;
 }
-
+nav .wordmark {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 700;
+  color: #315a42;
+  margin-right: auto;
+}
 
 .favorites-grid {
   display: grid;
@@ -63,6 +70,11 @@ nav a:hover {
   height: 300px;
   object-fit: cover;
   border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.favorites-grid img:hover {
+  transform: scale(1.03);
 }
 
 .homeTitle {
