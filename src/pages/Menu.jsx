@@ -294,7 +294,7 @@ function Menu() {
   return (
     <>
       <h1>Our Menu</h1>
-      <h2>Fresh Mediterranean dishes made with quality ingredients.</h2>
+      <p className="menu-description">Fresh Mediterranean dishes made with quality ingredients.</p>
 
       <section className="menu-appetizers">
         <h2>Appetizers</h2>

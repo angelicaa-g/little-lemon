@@ -7,6 +7,7 @@ import Footer from "./components/Footer";
 import About from "./pages/About";
 import Menu from "./pages/Menu";
 import Home from "./pages/Home";
+import OrderOnline from "./pages/OrderOnline";
 function App() {
   return (
     <>
@@ -18,7 +19,7 @@ function App() {
         <Route path="/about" element={<About/>} />
         <Route path="/menu" element={<Menu />} />
         <Route path="/reservations" element={<BookingPage />} />
-        <Route path="/order" element={<h1>Order Online</h1>} />
+        <Route path="/order" element={<OrderOnline/>} />
         <Route path="/confirmed" element={<ConfirmedBooking />} />
       </Routes>
    
