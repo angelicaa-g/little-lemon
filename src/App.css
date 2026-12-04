@@ -21,6 +21,9 @@ body {
   cursor: pointer;
 
 }
+.orderBtn{
+  color: #315a42;
+}
 
 .order-items{
   font-family: "DM Sans", sans-serif;

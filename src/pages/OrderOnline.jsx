@@ -2,9 +2,12 @@ import { useState } from "react";
 import { menuItems } from "./Menu";
 function OrderOnline() {
   const [category, setCategory] = useState("All")
+  const [cart, setCart] = useState([]);
+
+
   let filteredItems = menuItems.filter((item) => item.category === category)
   if (category === "All") {
-    filteredItems = filteredItems = menuItems;;
+    filteredItems = menuItems;;
   }
   return (
     <>
@@ -27,8 +30,12 @@ function OrderOnline() {
          <div className="order-items" key={item.id}>
               <h3>{item.name}</h3>
               <p>${item.price}</p>
+             
+
+              <button onClick={() => setCart([...cart, item])} className="orderBtn">Add to Order</button>
             </div>
          ))}
+          <p>Items in cart: {cart.length}</p>
        
     </>
   );
