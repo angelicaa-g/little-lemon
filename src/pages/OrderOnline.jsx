@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { menuItems } from "./Menu";
+import { Trash2 } from "lucide-react";
 function OrderOnline() {
   const [category, setCategory] = useState("All");
   const [cart, setCart] = useState([]);
@@ -50,9 +51,10 @@ function OrderOnline() {
             <h3>{item.name}</h3>
             <p>${item.price}</p>
             <button
+              aria-label="Remove item"
               onClick={() => setCart(cart.filter((dish, i) => i !== index))}
             >
-              Remove
+              <Trash2 size={18} />
             </button>
           </div>
         ))}
