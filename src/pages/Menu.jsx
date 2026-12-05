@@ -1,20 +1,6 @@
 export const menuItems = [
   // Appetizers
   {
-    id: 1,
-    name: "Hummus",
-    category: "Appetizers",
-    price: 8.99,
-    description: "Creamy chickpea dip served with warm pita bread.",
-  },
-  {
-    id: 2,
-    name: "Falafel",
-    category: "Appetizers",
-    price: 10.99,
-    description: "Crispy chickpea fritters served with tahini sauce.",
-  },
-  {
     id: 3,
     name: "Stuffed Grape Leaves",
     category: "Appetizers",
@@ -175,13 +161,6 @@ export const menuItems = [
 
   // Desserts
   {
-    id: 25,
-    name: "Lemon Cake",
-    category: "Desserts",
-    price: 7.99,
-    description: "Homemade lemon and olive oil cake with a delicate lemon glaze.",
-  },
-  {
     id: 26,
     name: "Baklava",
     category: "Desserts",
@@ -223,22 +202,9 @@ export const menuItems = [
     price: 9.99,
     description: "Golden shredded phyllo pastry filled with sweet cheese and syrup.",
   },
-  {
-    id: 32,
-    name: "Lemon Sorbet",
-    category: "Desserts",
-    price: 6.99,
-    description: "Light and refreshing sorbet made with fresh lemons.",
-  },
+ 
 
   // Drinks
-  {
-    id: 33,
-    name: "Fresh Lemonade",
-    category: "Drinks",
-    price: 4.99,
-    description: "Refreshing homemade lemonade with freshly squeezed lemons.",
-  },
   {
     id: 34,
     name: "Mediterranean Herbal Tea",
@@ -266,20 +232,6 @@ export const menuItems = [
     category: "Drinks",
     price: 3.49,
     description: "Sugar-free cola served chilled.",
-  },
-  {
-    id: 38,
-    name: "Fanta Orange",
-    category: "Drinks",
-    price: 3.49,
-    description: "Refreshing orange-flavored soda served chilled.",
-  },
-  {
-    id: 39,
-    name: "Still Mineral Water",
-    category: "Drinks",
-    price: 3.99,
-    description: "Refreshing bottled mineral water.",
   },
   {
     id: 40,

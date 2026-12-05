@@ -6,26 +6,65 @@ body {
   background-color: #faf7ef;
   color: #333;
 }
-.select-category{
+.order-items .orderBtn{
+    background-color: #315a42;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    width: fit-content;
+    font-size: 14px;
+    cursor: pointer;
+}
+.cart-section {
+  font-family: "DM Sans", sans-serif;
+  position: fixed;
+  right: 30px;
+  top: 250px;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid #315a42;
+  border-radius: 12px;
+  padding: 20px;
+  color:  #315a42; 
+  max-height: calc(100vh - 280px);
+overflow-y: auto;
+box-sizing: border-box;
+background-color: #faf7ef;
+}
+.cart-items button {
+  background-color: transparent;
+  color: #0f1d13;
+  border: none;
+  cursor: pointer;
+}
+.cart-section h2 {
+  color: #315a42;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.select-category {
   display: flex;
   gap: 20px;
   justify-content: center;
 }
 .select-category button {
-
-  border: 1px solid  #1e3528;
+  border: 1px solid #1e3528;
   border-radius: 15px;
   font-family: "DM Sans", sans-serif;
   padding: 10px 20px;
   color: #315a42;
   cursor: pointer;
-
 }
-.orderBtn{
+.orderBtn {
   color: #315a42;
 }
 
-.order-items{
+.order-items {
   font-family: "DM Sans", sans-serif;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -33,7 +72,6 @@ body {
   gap: 16px;
   max-width: 1100px;
   margin: 30px auto;
-
 }
 
 #root {
