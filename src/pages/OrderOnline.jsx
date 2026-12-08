@@ -4,13 +4,42 @@ import { Trash2 } from "lucide-react";
 function OrderOnline() {
   const [category, setCategory] = useState("All");
   const [cart, setCart] = useState([]);
-  let total = 0;
 
-  for (let i = 0; i < cart.length; i++) {
-    total += cart[i].price;
+  function calcTotal(){
+    let total = 0;
+    for (let i = 0; i < cart.length; i++) {
+    total += cart[i].price * cart[i].quantity;
+  }
+  return total;
+
   }
 
-  console.log("total is" + total);
+  function addToCart(item){
+        let existingItem = cart.find((dish) => dish.id === item.id);
+
+    if (existingItem) {
+        let newCart = cart.map((dish) => {
+            if (dish.id === item.id) {
+                return { ...dish, quantity: dish.quantity + 1 };
+            }
+
+            return dish;
+        });
+
+        setCart(newCart);
+    } else {
+        setCart([...cart, { ...item, quantity: 1 }]);
+    }
+
+  }
+
+  function removeItem(index){
+    setCart(cart.filter((dish, i) => i !== index));
+
+   
+  }
+
+  
   let filteredItems = menuItems.filter((item) => item.category === category);
   if (category === "All") {
     filteredItems = menuItems;
@@ -37,7 +66,7 @@ function OrderOnline() {
           <h3>{item.name}</h3>
           <p>${item.price}</p>
 
-          <button onClick={() => setCart([...cart, item])} className="orderBtn">
+          <button onClick={() => addToCart(item)} className="orderBtn">
             Add to Order
           </button>
         </div>
@@ -48,11 +77,11 @@ function OrderOnline() {
 
         {cart.map((item, index) => (
           <div className="cart-items" key={index}>
-            <h3>{item.name}</h3>
+            <h3>{item.name} × {item.quantity}</h3>
             <p>${item.price}</p>
             <button
               aria-label="Remove item"
-              onClick={() => setCart(cart.filter((dish, i) => i !== index))}
+              onClick={() => removeItem(index)}
             >
               <Trash2 size={18} />
             </button>
@@ -62,7 +91,7 @@ function OrderOnline() {
         <hr />
 
         <p>Items in cart: {cart.length}</p>
-        <p>Total: ${total.toFixed(2)}</p>
+        <p>Total: ${calcTotal().toFixed(2)}</p>
       </div>
     </>
   );
