@@ -5,57 +5,65 @@ function OrderOnline() {
   const [category, setCategory] = useState("All");
   const [cart, setCart] = useState(() => {
     return JSON.parse(localStorage.getItem("cart")) || [];
-});
+  });
 
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
+  const [showOrderConfirmation, setOrderConfirmation] = useState(false);
+  const [orderSuccess, setOrderSuccess] = useState(false);
 
-  function calcTotal(){
+  function calcTotal() {
     let total = 0;
     for (let i = 0; i < cart.length; i++) {
-    total += cart[i].price * cart[i].quantity;
+      total += cart[i].price * cart[i].quantity;
+    }
+    return total;
   }
-  return total;
 
-  }
-
-  function addToCart(item){
-        let existingItem = cart.find((dish) => dish.id === item.id);
+  function addToCart(item) {
+    let existingItem = cart.find((dish) => dish.id === item.id);
 
     if (existingItem) {
-        let newCart = cart.map((dish) => {
-            if (dish.id === item.id) {
-                return { ...dish, quantity: dish.quantity + 1 };
-            }
+      let newCart = cart.map((dish) => {
+        if (dish.id === item.id) {
+          return { ...dish, quantity: dish.quantity + 1 };
+        }
 
-            return dish;
-        });
+        return dish;
+      });
 
-        setCart(newCart);
+      setCart(newCart);
     } else {
-        setCart([...cart, { ...item, quantity: 1 }]);
+      setCart([...cart, { ...item, quantity: 1 }]);
     }
-
   }
 
-  function removeItem(index){
+  function removeItem(index) {
     setCart(cart.filter((dish, i) => i !== index));
-
-   
   }
 
   function countItems() {
     let count = 0;
 
     for (let i = 0; i < cart.length; i++) {
-        count += cart[i].quantity;
+      count += cart[i].quantity;
     }
 
     return count;
-}
+  }
+  //open the order confirmation popup
+  function placeOrder() {
+    setOrderConfirmation(true);
+  }
 
-  
+  //confirm the order
+  function confirmOrder() {
+    setCart([]); // empty the cart
+    setOrderConfirmation(false); // close the popup
+    setOrderSuccess(true);
+  }
+
   let filteredItems = menuItems.filter((item) => item.category === category);
   if (category === "All") {
     filteredItems = menuItems;
@@ -93,12 +101,11 @@ function OrderOnline() {
 
         {cart.map((item, index) => (
           <div className="cart-items" key={index}>
-            <h3>{item.name} × {item.quantity}</h3>
+            <h3>
+              {item.name} × {item.quantity}
+            </h3>
             <p>${item.price}</p>
-            <button
-              aria-label="Remove item"
-              onClick={() => removeItem(index)}
-            >
+            <button aria-label="Remove item" onClick={() => removeItem(index)}>
               <Trash2 size={18} />
             </button>
           </div>
@@ -108,7 +115,31 @@ function OrderOnline() {
 
         <p>Items in cart: {countItems()}</p>
         <p>Total: ${calcTotal().toFixed(2)}</p>
+        <button
+          className="placeOrder"
+          onClick={placeOrder}
+          disabled={cart.length === 0}
+        >
+          Place Order
+        </button>
+        {orderSuccess && (
+          <p className="order-success">
+            Your order has been placed successfully!
+          </p>
+        )}
       </div>
+
+      {showOrderConfirmation && (
+        <div className="order-modal">
+          <h2>Confirm your order</h2>
+          <p>Are you sure you want to place your order?</p>
+
+
+          <button className="confirm" onClick={confirmOrder}>Confirm Order</button>
+          <button className="cancel" onClick={() => setOrderConfirmation(false)}>Cancel</button>
+         
+        </div>
+      )}
     </>
   );
 }

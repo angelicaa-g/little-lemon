@@ -74,9 +74,6 @@ div.cart-items {
   color: #315a42;
   cursor: pointer;
 }
-.orderBtn {
-  color: #315a42;
-}
 
 .order-items {
   font-family: "DM Sans", sans-serif;
@@ -98,6 +95,53 @@ button,
 input,
 select {
   font: inherit;
+}
+.placeOrder{
+  align-self: center;
+  background-color: #315a42;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  width: fit-content;
+  font-size: 14px;
+  cursor: pointer;
+}
+.order-success {
+  color: #315a42;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.placeOrder:hover{
+ background-color: #477557;
+ transition: transform 0.3s ease;
+}
+.confirm, .cancel{
+  align-self: center;
+  background-color: #315a42;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  width: fit-content;
+  font-size: 14px;
+  cursor: pointer;
+}
+.order-modal {
+  position: fixed;
+  top: 30%;
+  left: 35%;
+  width: 350px;
+  background-color: #faf7ef;
+  border: 1px solid #315a42;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  text-align: center;
+  color: #315a42;
 }
 
 nav {
