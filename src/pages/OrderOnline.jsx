@@ -1,9 +1,15 @@
-import { useState } from "react";
 import { menuItems } from "./Menu";
 import { Trash2 } from "lucide-react";
+import { useState, useEffect } from "react";
 function OrderOnline() {
   const [category, setCategory] = useState("All");
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState(() => {
+    return JSON.parse(localStorage.getItem("cart")) || [];
+});
+
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
 
   function calcTotal(){
     let total = 0;
@@ -38,6 +44,16 @@ function OrderOnline() {
 
    
   }
+
+  function countItems() {
+    let count = 0;
+
+    for (let i = 0; i < cart.length; i++) {
+        count += cart[i].quantity;
+    }
+
+    return count;
+}
 
   
   let filteredItems = menuItems.filter((item) => item.category === category);
@@ -90,7 +106,7 @@ function OrderOnline() {
 
         <hr />
 
-        <p>Items in cart: {cart.length}</p>
+        <p>Items in cart: {countItems()}</p>
         <p>Total: ${calcTotal().toFixed(2)}</p>
       </div>
     </>
